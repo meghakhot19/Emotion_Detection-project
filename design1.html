@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Emotion Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@500&display=swap" rel="stylesheet">
+    <style>
+        /* Body and overall layout */
+        body {
+            background: url('https://crystalclearcomms.com/wp-content/uploads/2019/09/AI-and-woman.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            animation: bgFade 5s ease-in-out infinite alternate;
+        }
+        .navbar {
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 15px 0;
+            text-align: left;
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding-left: 20px;
+        }
+
+        .navbar a {
+            color: #00e5ff;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 10px 20px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: #ffcc00;
+        }
+
+        /* Header styling */
+        h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            color: #00e5ff;
+            animation: fadeInUp 2s ease-in-out, pulse 1.5s infinite alternate;
+        }
+
+
+        /* Form container styling */
+        form {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 60px rgba(0, 0, 0, 0.6);
+            width: 80%;
+            max-width: 600px;
+            animation: slideUp 1.5s ease-in-out, fadeIn 2s ease-in-out;
+            box-sizing: border-box;
+        }
+
+        /* Updated Textarea for Larger Font and Bigger Box */
+        textarea {
+            width: 100%;
+            height: 200px;
+            margin: 15px 0;
+            padding: 20px;
+            font-size: 2rem;
+            border-radius: 10px;
+            border: 2px solid #00e5ff;
+            background-color: #2e3b4e;
+            color: #fff;
+            outline: none;
+            resize: none;
+            line-height: 1.6;
+            animation: fadeInLeft 1.5s ease-in-out;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        textarea::placeholder {
+            color: #aaa;
+            font-size: 1.5rem;
+        }
+
+        textarea:focus {
+            border-color: #ffcc00;
+        }
+
+        button {
+            background-color: #00e5ff;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            animation: buttonFadeIn 2s ease-in-out, scaleIn 1s ease-out;
+        }
+
+        button:hover {
+            background-color: #00bcd4;
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Detected emotion styling */
+        h3 {
+            margin-top: 20px;
+            color: #ffcc00;
+            font-size: 2.5rem;
+            animation: fadeIn 1.5s ease-in-out, slideInUp 1s ease-out;
+        }
+
+        p {
+            font-size: 3rem; /* Increased font size for emoji */
+            color: #ff9800;
+        }
+
+        /* Background animation */
+        @keyframes bgFade {
+            0% { background: linear-gradient(to right, #1f1c2c, #928dab); }
+            50% { background: linear-gradient(to right, #1f2a3b, #576b9e); }
+            100% { background: linear-gradient(to right, #1f1c2c, #928dab); }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { color: #00e5ff; }
+            50% { color: #ffcc00; }
+            100% { color: #00e5ff; }
+        }
+
+        @keyframes buttonFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scaleIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            0% { opacity: 0; transform: translateY(50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+<div class="navbar">
+        <a href="/button">Dashboard</a>
+    </div>
+
+    <h1>Emotion Detection with AI 🤖💬</h1>
+    <form method="POST" action="/text_emotion">
+        <textarea name="text" placeholder="Enter text here"></textarea>
+        <button type="submit">Detect Emotion</button>
+    </form>
+
+    {% if emotion %}
+        <h3>Detected Emotion: {{ emotion }}</h3>
+        <p>Emoji: {{ emoji }}</p>
+    {% endif %}
+</body>
+</html>

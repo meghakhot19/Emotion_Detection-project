@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features | Emotion Detection</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://th.bing.com/th?id=OIP.NS27EIe8f-J_OnLMnKVCYAHaDM&w=350&h=151&c=8&rs=1&qlt=90&o=6&cb=15&dpr=1.3&pid=3.1&rm=2');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            color: white;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6); /* Dark overlay */
+            z-index: -1;
+        }
+
+        /* Navbar */
+        nav {
+            background: #222;
+            padding: 12px 20px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #ff6347;
+        }
+
+        /* Animated Heading */
+        .content {
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .animated-text {
+            font-size: 2.5em;
+            font-weight: bold;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-in forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Feature List */
+        .feature-list {
+            list-style-type: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .feature-list li {
+            width: 300px;
+            margin: 10px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            font-size: 1.1em;
+        }
+        .feature-list li:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Icons */
+        .feature-list li::before {
+            content: attr(data-icon);
+            font-size: 2em;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Hover Effects */
+        .feature-list li:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .feature-list {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">🏠 Home</a>
+        <a href="/features">⚙ Features</a>
+        <a href="/gallery">🖼 Gallery</a>
+        <a href="/about_us">📖 About Us</a>
+        <a href="/contact_us">📞 Contact Us</a>
+    </nav>
+
+    <div class="content">
+        <h1 class="animated-text">🚀 Features of Our Emotion Detection System</h1>
+        <p>Experience advanced AI-driven emotion recognition.</p>
+        <ul class="feature-list">
+            <li>🎭 **Real-Time Facial Emotion Detection** - Instantly detects emotions through the camera.</li>
+            <li>📊 **Text Sentiment Analysis** - Analyzes emotions from text input using AI.</li>
+            <li>📷 **Live Camera Access** - No need to upload images; detects emotions directly.</li>
+            <li>🔍 **Multi-Emotion Classification** - Recognizes multiple emotions such as happiness, sadness, anger, and surprise.</li>
+            <li>💾 **User Authentication & Data Storage** - Secure login system with MongoDB integration.</li>
+            <li>⚡ **Fast & Lightweight** - Optimized for quick emotion recognition.</li>
+            <li>🎨 **Interactive UI** - Smooth animations and user-friendly design.</li>
+
+        </ul>
+    </div>
+</body>
+</html>
