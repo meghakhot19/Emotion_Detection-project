@@ -1,6 +1,7 @@
 Emotion Detection Using Machine Learning
 
-This project focuses on detecting human emotions from facial expressions using machine learning techniques. The system analyzes images or video frames and predicts emotions such as 😀 Happy, 😢 Sad, 😠 Angry, 😲 Surprise, 😨 Fear, and 😐 Neutral.
+This project focuses on detecting human emotions from facial expressions using machine learning techniques. 
+The system analyzes images or video frames and predicts emotions such as 😀 Happy, 😢 Sad, 😠 Angry, 😲 Surprise, 😨 Fear, and 😐 Neutral.
 
 ✨ Features
 
